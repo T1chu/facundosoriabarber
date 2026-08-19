@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facundo Soria | Barbería en Banfield</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="pole-strip"></div>
+  <div class="nav-wrap">
+    <a href="#top" class="brand">FACUNDO <span>SORIA</span></a>
+    <nav>
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+    </nav>
+    <button class="btn-admin" id="openAdminBtn">Panel Admin</button>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<section class="hero">
+  <div class="hero-eyebrow">Banfield · Larroque 1320</div>
+  <h1>FACUNDO <span>SORIA</span></h1>
+  <p class="tag">Barbería clásica. Cortes prolijos, buena onda y atención de barrio en el corazón de Banfield.</p>
+  <div class="hero-cta">
+    <a href="#servicios" class="btn-primary">Ver servicios</a>
+    <a href="#ubicacion" class="btn-outline">Cómo llegar</a>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="section-head">
+    <div class="eyebrow">Lo que hacemos</div>
+    <h2>Servicios</h2>
+  </div>
+  <div class="servicio-card">
+    <h3>Corte de Pelo</h3>
+    <div class="precio" id="precioCorte">$15.000</div>
+    <p>Corte clásico o moderno, asesoramiento de estilo incluido.</p>
+  </div>
+</section>
+
+<section id="equipo">
+  <div class="section-head">
+    <div class="eyebrow">Quiénes somos</div>
+    <h2>Nuestro Equipo</h2>
+  </div>
+  <div class="equipo-grid">
+    <div class="barbero-card">
+      <div class="avatar">F</div>
+      <h3>Facundo</h3>
+      <p>Barbero</p>
+    </div>
+    <div class="barbero-card">
+      <div class="avatar">J</div>
+      <h3>Juani</h3>
+      <p>Barbero</p>
+    </div>
+    <div class="barbero-card">
+      <div class="avatar">M</div>
+      <h3>El Machine</h3>
+      <p>Barbero</p>
+    </div>
+  </div>
+</section>
+
+<section id="ubicacion">
+  <div class="section-head">
+    <div class="eyebrow">Dónde estamos</div>
+    <h2>Ubicación</h2>
+  </div>
+  <div class="ubic-wrap">
+    <div class="ubic-info">
+      <h3>Facundo Soria Barbería</h3>
+      <p>Larroque 1320, Banfield, Buenos Aires</p>
+      <span class="label">Horario de atención</span>
+      <p>Lunes a Sábado · 7:00 a 22:00 hs</p>
+      <span class="label">Turnos</span>
+      <p>Se gestionan por teléfono o en el local. Consultá disponibilidad con nosotros.</p>
+    </div>
+    <div class="map-frame">
+      <iframe
+        src="https://maps.google.com/maps?q=Larroque%201320%2C%20Banfield%2C%20Buenos%20Aires&t=&z=16&ie=UTF8&iwloc=&output=embed"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="brand">FACUNDO SORIA</span>
+  Larroque 1320, Banfield · Barbería
+</footer>
+
+<!-- ===== MODAL LOGIN ADMIN ===== -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box">
+    <button class="modal-close" data-close="loginModal">&times;</button>
+    <h2>Panel Admin</h2>
+    <p class="modal-sub">Acceso exclusivo para el equipo de Facundo Soria.</p>
+    <form id="loginForm">
+      <div class="field">
+        <label>Usuario</label>
+        <input type="text" id="loginUser" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <input type="password" id="loginPass" autocomplete="current-password" required>
+      </div>
+      <div class="error-msg" id="loginError">Usuario o contraseña incorrectos.</div>
+      <button type="submit" class="btn-primary" style="width:100%;">Ingresar</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MODAL ADMIN DASHBOARD ===== -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal-box wide">
+    <button class="modal-close" data-close="adminModal">&times;</button>
+    <div class="admin-header">
+      <h2>Gestión de Turnos</h2>
+      <button class="btn-logout" id="logoutBtn">Cerrar sesión</button>
+    </div>
+
+    <div class="precio-admin-box">
+      <div class="precio-admin-info">
+        <span class="label">Precio actual del corte</span>
+        <div class="precio-actual" id="precioActualDisplay">$15.000</div>
+      </div>
+      <form id="precioForm" class="precio-form">
+        <div class="field">
+          <label>Nuevo precio ($)</label>
+          <input type="number" id="precioInput" min="0" step="500" required>
+        </div>
+        <button type="submit" class="btn-primary">Actualizar Precio</button>
+      </form>
+    </div>
+
+    <form class="turno-form" id="turnoForm">
+      <div class="form-mode-banner" id="editBanner">
+        <span>Editando turno de <strong id="editingNombreLabel"></strong></span>
+        <button type="button" class="btn-cancel-edit" id="cancelEditBtn">Cancelar edición</button>
+      </div>
+      <div class="field">
+        <label>Nombre</label>
+        <input type="text" id="turnoNombre" placeholder="Nombre del cliente" required>
+      </div>
+      <div class="field">
+        <label>Día</label>
+        <input type="date" id="turnoDia" required>
+      </div>
+      <div class="field">
+        <label>Hora</label>
+        <select id="turnoHora" required></select>
+      </div>
+      <div class="field">
+        <label>Quién corta</label>
+        <select id="turnoBarbero" required>
+          <option value="Facundo">Facundo</option>
+          <option value="Juani">Juani</option>
+          <option value="El Machine">El Machine</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary" id="turnoSubmitBtn">+ Agregar Turno</button>
+    </form>
+
+    <div class="table-wrap">
+      <table class="turnos-table" id="turnosTable">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Día</th>
+            <th>Hora</th>
+            <th>Peluquero</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="turnosBody"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" style="display:none;">Todavía no hay turnos cargados.</div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
